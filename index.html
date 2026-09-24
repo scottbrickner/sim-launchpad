@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Critical Care Sim Launchpad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --primary:#147D83; --primary-wash:#E6F2F3; --ink:#17212B; --body:#2A3642; --dim:#66727F; --faint:#9AA3AC;
+  --hairline:#D9DEE3; --rule:#C3BDB2; --bg:#FFFFFF; --panel:#F6F8F9;
+  --slate:#44546A; --blue:#2F6F9F; --violet:#67558C; --amber:#A66F00; --amber-wash:#FBF3E2; --green:#2D7D61; --red:#B23A3A;
+  --accent:'Montserrat',system-ui,sans-serif; --sans:'Source Sans 3','Source Sans Pro','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --primary:#4FB3B9; --primary-wash:#12303A; --ink:#EEF2F5; --body:#CBD3DA; --dim:#98A4AF; --faint:#6E7A85;
+  --hairline:#2B3641; --rule:#3A4652; --bg:#12181E; --panel:#1A222A;
+  --slate:#8FA3BD; --blue:#6FA8D6; --violet:#A895CF; --amber:#E0A53A; --amber-wash:#2C2414; --green:#5DBB93; --red:#E07575;
+}}
+:root[data-theme="dark"]{
+  --primary:#4FB3B9; --primary-wash:#12303A; --ink:#EEF2F5; --body:#CBD3DA; --dim:#98A4AF; --faint:#6E7A85;
+  --hairline:#2B3641; --rule:#3A4652; --bg:#12181E; --panel:#1A222A;
+  --slate:#8FA3BD; --blue:#6FA8D6; --violet:#A895CF; --amber:#E0A53A; --amber-wash:#2C2414; --green:#5DBB93; --red:#E07575;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.5 var(--sans)}
+a{color:var(--primary)}
+.topbar{height:6px;background:var(--primary)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 48px}
+header.page{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin:0 0 10px}
+h1{font:800 clamp(28px,4vw,40px)/1.08 var(--accent);color:var(--ink);margin:0}
+.lede{margin:10px 0 0;max-width:62ch;color:var(--body)}
+.stamp{font-size:13px;color:var(--dim);text-align:right;line-height:1.4}
+.stamp strong{color:var(--red);font-weight:700;display:block}
+h2{font:800 20px/1.2 var(--accent);color:var(--ink);margin:0}
+.section{margin-top:40px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.sec-num{font:800 14px/1 var(--accent);color:var(--primary)}
+.sec-head p{margin:0;color:var(--dim);font-size:14px}
+
+/* Before you start */
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--hairline)}
+.check{padding:14px 16px 14px 0;border-bottom:1px solid var(--hairline)}
+.check+.check{padding-left:16px;border-left:1px solid var(--hairline)}
+.check b{display:block;color:var(--ink);font-weight:700;margin-bottom:2px}
+.check span{font-size:14px;color:var(--dim)}
+
+/* Sim cards */
+.sims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sim{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--hairline);border-top:5px solid var(--c);border-radius:6px;padding:20px 20px 18px;min-width:0}
+.sim .kind{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.sim h3{font:800 19px/1.2 var(--accent);color:var(--ink);margin:0 0 8px}
+.sim p{margin:0 0 12px;font-size:15px}
+.sim .teaches{margin:0 0 14px;padding:0;list-style:none;font-size:14px}
+.sim .teaches li{padding:5px 0;border-top:1px solid var(--hairline)}
+.sim .teaches li:last-child{border-bottom:1px solid var(--hairline)}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.btn{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:10px 14px;border-radius:5px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--hairline);background:var(--bg);color:var(--ink)}
+.btn:hover,.btn:focus-visible{border-color:var(--c);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
+.btn.primary{background:var(--c);border-color:var(--c);color:#fff}
+.btn .sub{font-weight:400;font-size:13px;color:var(--dim)}
+.btn.primary .sub{color:rgba(255,255,255,.85)}
+.btn .arrow{flex:none;opacity:.7}
+.pill{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:var(--amber-wash);color:var(--amber);margin-left:6px;vertical-align:1px}
+.note,.sim .note{font-size:13px;color:var(--dim);margin:12px 0 0}
+
+/* Quick start */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;border-top:1px solid var(--hairline)}
+.steps li{counter-increment:s;padding:16px 16px 16px 0;border-bottom:1px solid var(--hairline)}
+.steps li+li{padding-left:16px;border-left:1px solid var(--hairline)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:800 26px/1 var(--accent);color:var(--primary);margin-bottom:8px}
+.steps b{display:block;color:var(--ink);margin-bottom:4px}
+.steps span{font-size:14px}
+
+/* Two-column lower area */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:700 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:0 10px 8px 0;border-bottom:1px solid var(--rule)}
+td{padding:10px 10px 10px 0;border-bottom:1px solid var(--hairline);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600;width:42%}
+.callout{border-left:4px solid var(--amber);background:var(--amber-wash);padding:14px 16px;border-radius:0 5px 5px 0;font-size:14px}
+.callout b{color:var(--ink)}
+.callout ul{margin:8px 0 0;padding-left:18px}
+.callout li{margin:4px 0}
+
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--dim)}
+
+@media (max-width:980px){
+  .sims{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .steps li:nth-child(odd){padding-left:0;border-left:0}
+  .steps li:nth-child(even){padding-left:16px}
+  .checks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .check:nth-child(odd){padding-left:0;border-left:0}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:20px 16px 36px}
+  header.page{grid-template-columns:minmax(0,1fr)}
+  .stamp{text-align:left}
+  .steps,.checks{grid-template-columns:minmax(0,1fr)}
+  .steps li,.steps li+li,.check,.check+.check,.steps li:nth-child(even){padding-left:0;border-left:0}
+  .sec-head{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<main class="wrap">
+
+  <header class="page">
+    <div>
+      <p class="eyebrow">Educator toolkit</p>
+      <h1>Critical Care Sim Launchpad</h1>
+      <p class="lede">Browser-based device simulators for teaching staff at the bedside, in the skills lab, or on a projector. No installs, no logins, and no patient data. Open one, drive it from your laptop, and put the learner view on a second screen.</p>
+    </div>
+    <div class="stamp"><strong>Training simulation only</strong>Not for clinical use<br>Reviewed September 2026</div>
+  </header>
+
+  <section class="section" aria-labelledby="h-before">
+    <div class="sec-head"><span class="sec-num">01</span><h2 id="h-before">Before your first session</h2></div>
+    <div class="checks">
+      <div class="check"><b>Chrome or Edge</b><span>Current version. Safari runs the monitors but isn't tested for every feature.</span></div>
+      <div class="check"><b>Open in a browser</b><span>From Teams, use the <em>Open</em> buttons below. The sims need a full window, not the tab pane.</span></div>
+      <div class="check"><b>Two screens is ideal</b><span>Your laptop for facilitator controls, and a projector or TV for the learner display.</span></div>
+      <div class="check"><b>Allow pop-ups</b><span>Learner displays open in a new window. If nothing opens, allow pop-ups for github.io.</span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-sims">
+    <div class="sec-head"><span class="sec-num">02</span><h2 id="h-sims">Simulators</h2><p>Every link opens in a new window.</p></div>
+    <div class="sims">
+
+      <article class="sim" style="--c:var(--primary)">
+        <div class="kind">Monitoring · hemodynamics</div>
+        <h3>CT Surgery Patient Simulator</h3>
+        <p>A shared patient engine that drives a Philips IntelliVue bedside monitor and an Edwards HemoSphere Alta together. Change the patient from one console and every screen follows.</p>
+        <ul class="teaches">
+          <li>Post-op cardiac surgery assessment and hemodynamics</li>
+          <li>Tamponade → arrest → CPR → ROSC, including ECMO</li>
+          <li>Rhythms, drips, pushes, and chest tube output</li>
+          <li>Scheduled or live clinical deterioration</li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://scottbrickner.github.io/ct-surgery-sim-bundle/" target="_blank" rel="noopener"><span>Open simulator home<br><span class="sub">Launches every screen</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://scottbrickner.github.io/ct-surgery-sim-bundle/facilitator/console.html" target="_blank" rel="noopener"><span>Facilitator Console<br><span class="sub">Run the scenario from here</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://scottbrickner.github.io/ct-surgery-sim-bundle/docs/facilitator-manual.html" target="_blank" rel="noopener"><span>Facilitator Manual<br><span class="sub">IntelliVue + HemoSphere basics</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="sim" style="--c:var(--blue)">
+        <div class="kind">Temporary pacing</div>
+        <h3>Medtronic 5392 Pacemaker</h3>
+        <p>A dual-chamber temporary pacer with working knobs, a live rhythm strip, and cable connections. The facilitator sets thresholds and faults, and the learner troubleshoots on the device.</p>
+        <ul class="teaches">
+          <li>Capture and sensing threshold testing</li>
+          <li>Modes: DDD, VVI, AAI, DOO, and more</li>
+          <li>Loss of capture, under- and oversensing, disconnects</li>
+          <li>Checking the underlying rhythm safely</li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://scottbrickner.github.io/ct-surgery-sim-bundle/devices/pacemaker/5392-pacemaker-simulator.html" target="_blank" rel="noopener"><span>Open pacemaker<br><span class="sub">Facilitator dashboard</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="note">For the learner screen, use <b>Open learner display</b> in the <b>Session &amp; sharing</b> card of the facilitator dashboard. Self-directed practice mode is <span class="pill">In development</span></p>
+      </article>
+
+      <article class="sim" style="--c:var(--red)">
+        <div class="kind">Defibrillation · pacing</div>
+        <h3>ZOLL R Series</h3>
+        <p>A monitor/defibrillator with manual defibrillation, synchronized cardioversion, and transcutaneous pacing. It has its own facilitator and learner views.</p>
+        <ul class="teaches">
+          <li>Pad placement, energy selection, and safe shock delivery</li>
+          <li>Synchronized cardioversion</li>
+          <li>Transcutaneous pacing: rate, mA, and confirming capture</li>
+          <li>Mock code roles and flow</li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="https://scottbrickner.github.io/zoll-r-series-simulator/" target="_blank" rel="noopener"><span>Open ZOLL<br><span class="sub">Choose facilitator or learner</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://scottbrickner.github.io/zoll-r-series-simulator/practice" target="_blank" rel="noopener"><span>Guided practice<br><span class="sub">Step-by-step skills scenario</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://scottbrickner.github.io/zoll-r-series-simulator/code-blue" target="_blank" rel="noopener"><span>Code Blue scenario<br><span class="sub">Step-by-step mock code</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-run">
+    <div class="sec-head"><span class="sec-num">03</span><h2 id="h-run">Run a session in five steps</h2></div>
+    <ol class="steps">
+      <li><b>Pick one objective</b><span>One skill or decision per scenario, for example: “Recognize tamponade and escalate.”</span></li>
+      <li><b>Open the facilitator view</b><span>Use the facilitator view on your laptop, and load a preset or starting vitals before learners arrive.</span></li>
+      <li><b>Put up the learner view</b><span>Drag the learner window to the projector or TV. It shows the device only, with no controls.</span></li>
+      <li><b>Brief, then run</b><span>Give the patient story out loud. Change the patient live as learners assess, treat, and call for help.</span></li>
+      <li><b>Debrief</b><span>What did you see, what did you do, and what would you do differently? This is where most of the learning happens.</span></li>
+    </ol>
+  </section>
+
+  <section class="section two" aria-label="Setup notes and troubleshooting">
+    <div>
+      <div class="sec-head"><span class="sec-num">04</span><h2>Quick troubleshooting</h2></div>
+      <table>
+        <thead><tr><th>If this happens</th><th>Try this</th></tr></thead>
+        <tbody>
+          <tr><td>The page is blank inside Teams</td><td>Use an <em>Open</em> button, or the ⋯ menu → Open in browser.</td></tr>
+          <tr><td>The learner window never opened</td><td>Allow pop-ups for github.io. The console also copies the link so you can paste it in a new window.</td></tr>
+          <tr><td>The learner screen isn't following my changes</td><td>Keep both windows in the same browser on the same computer. Syncing to a second computer or tablet needs a session link or relay. The Facilitator Manual covers both.</td></tr>
+          <tr><td>The pacemaker won't pace</td><td>That's realistic: it starts with the cables unplugged. Tap the A or V socket and connect them first.</td></tr>
+          <tr><td>Nothing loads at all</td><td>Your network may block github.io. Tell your educator so IT can allow it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="sec-head"><span class="sec-num">05</span><h2>Teaching standards built in</h2></div>
+      <div class="callout">
+        <b>The pacing content follows these standards.</b> Check them against your own policy before teaching. Where they differ, your policy wins.
+        <ul>
+          <li>Set stimulation output to <b>2×</b> the capture threshold.</li>
+          <li>Set sensitivity to <b>½ or less</b> of the sensed signal.</li>
+          <li>To check the underlying rhythm in a dependent patient, <b>step the rate down or use Pause</b> with backup ready. Never unplug the cables.</li>
+          <li>If the device is at its limits and the problem isn't resolved, <b>escalate</b> and plan alternative pacing.</li>
+        </ul>
+      </div>
+      <p class="note">Every scenario is a training simplification. Drug doses and physiologic responses are for teaching only and are not orders or protocols.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Training simulation only · not for clinical use · no patient data is entered or stored</span>
+    <span>Questions or requests: post in your team's General channel</span>
+  </footer>
+</main>
+</body>
+</html>
